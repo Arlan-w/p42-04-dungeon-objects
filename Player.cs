@@ -42,10 +42,13 @@ public class Player
     }
 
     // Игрок получает урон. Здоровье не опускается ниже 0.
-    public void TakeDamage(int amount)
-    {
-        Health -= amount;
-    }
+   public void TakeDamage(int amount)
+{
+    Health -= amount;
+
+    if (Health < 0)
+        Health = 0;
+}
 
     // Игрок лечится. Здоровье не поднимается выше MaxHealth.
     public void Heal(int amount)

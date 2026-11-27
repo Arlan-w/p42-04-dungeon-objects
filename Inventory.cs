@@ -12,14 +12,14 @@ public class Inventory
     public bool IsFull => Count == Capacity;
 
     // Кладёт предмет в сумку. Если места нет — возвращает false и ничего не меняет.
-    public bool Add(Item item)
-    {
-        if (Count > Capacity)
-            return false;
-        _items[Count] = item;
-        Count++;
-        return true;
-    }
+  public bool Add(Item item)
+{
+    if (Count >= Capacity)
+        return false;
+    _items[Count] = item;
+    Count++;
+    return true;
+}
 
     // Предмет по индексу (индексы с 0). Если такого предмета нет — null.
     public Item Get(int index)
